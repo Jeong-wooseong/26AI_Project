@@ -415,6 +415,10 @@ npm run dev
 node eval/classify_eval.mjs
 ```
 
+### 7) 운영 배포
+
+Oracle Cloud 무료 서버 한 대에 Docker 로 MySQL·백엔드·화면(Caddy, HTTPS 자동)을 올린다. 주소는 DuckDNS 무료 도메인. 순서와 설정은 [deploy/README.md](deploy/README.md) 에 정리했다. 운영에서는 `SECURE_COOKIES=true` 로 로그인 유지·세션·CSRF 쿠키에 Secure 속성을 붙인다.
+
 ## 진행 현황
 
 | 주차 | 범위 | 상태 |

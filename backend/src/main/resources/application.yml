@@ -23,12 +23,15 @@ spring:
 
 server:
   port: 8080
+  # 운영에서 HTTPS 프록시(Caddy) 뒤에 둘 때 X-Forwarded-* 를 믿도록 framework 로 설정 (deploy/README.md)
+  forward-headers-strategy: ${FORWARD_HEADERS_STRATEGY:none}
   servlet:
     session:
       timeout: 2h
       cookie:
         http-only: true
         same-site: lax
+        secure: ${SECURE_COOKIES:false}
 
 # 계정·고객 지원 (backend/.env 로 설정)
 replyboss:

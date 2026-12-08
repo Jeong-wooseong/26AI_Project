@@ -63,9 +63,10 @@ public class SecurityConfig {
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http, TokenBasedRememberMeServices rememberMe,
                                             SecurityContextRepository contextRepository, ObjectMapper mapper,
-                                            AppUserRepository users) throws Exception {
+                                            AppUserRepository users, AppProperties props) throws Exception {
         CookieCsrfTokenRepository csrfRepository = CookieCsrfTokenRepository.withHttpOnlyFalse();
-        csrfRepository.setCookieCustomizer(c -> c.sameSite("Lax").secure(false));
+        // HTTPS 로 운영할 때(SECURE_COOKIES=true)는 로그인 유지 쿠키처럼 Secure 를 붙인다
+        csrfRepository.setCookieCustomizer(c -> c.sameSite("Lax").secure(props.secureCookies()));
         CsrfTokenRequestAttributeHandler csrfHandler = new CsrfTokenRequestAttributeHandler();
         csrfHandler.setCsrfRequestAttributeName(null); // 매 요청 토큰을 읽어 쿠키를 항상 내려준다 (SPA)
 

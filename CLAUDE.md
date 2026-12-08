@@ -14,6 +14,7 @@
 - `frontend/`: React 18 + Vite, 해시 라우트(`#reviews`, `#report`, `#setup`, `#support/mine`, `#admin/users` …). `npm run dev` (5173, `/api` → 8080). `npx vite build` 로 빌드 확인.
 - `tools/e2e/`: 실제 백엔드 없이 화면을 확인하는 가짜 API(`mock.mjs`, 8080)와 Playwright 확인 스크립트. 새 API 를 만들면 mock 에도 추가. 자세한 건 `tools/e2e/README.md`.
 - `eval/`: 프롬프트 평가 스크립트와 결과.
+- `deploy/`: 운영 배포 (Oracle Cloud + DuckDNS, `docker-compose.yml` 에 MySQL·백엔드·Caddy). 비밀 값은 서버의 `deploy/.env`(커밋 금지). 순서는 `deploy/README.md`.
 
 ## 반드시 지킬 것
 - 개인정보(전화·주소·이름 등)는 AI 호출 전에 가린다. 관리자 화면에도 가린 리뷰 본문만 보인다.
